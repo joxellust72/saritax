@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9d9f2">
+  <title>Feliz navidad mi sarita ♡ — Nivel 1</title>
+  <link rel="stylesheet" href="src/styles.css?v=nivel1-v15">
+</head>
+<body>
+  <main class="game-app">
+    <header class="topbar">
+      <div class="title-wrap">
+        <p class="eyebrow">VERSIÓN V15 · CABAÑA + LIBRO DE 10 PÁGINAS</p>
+        <h1>Feliz navidad mi sarita <span>♡</span></h1>
+        <p class="subtitle">Nivel 1 · El bosque de los deseos · V15</p>
+      </div>
+      <div class="top-actions">
+        <button id="pauseBtn" class="icon-button" type="button" aria-label="Pausar">Ⅱ</button>
+        <button id="restartBtn" class="icon-button" type="button" aria-label="Reiniciar nivel">↻</button>
+      </div>
+    </header>
+
+    <section class="game-frame" aria-label="Videojuego">
+      <div class="hud">
+        <div class="hud-group lives" aria-label="Vidas"><span>♡</span><b id="lives">3</b></div>
+        <div class="hud-group stars"><span>⭐</span><b id="starCount">0 / 5</b></div>
+        <div class="zone-label" id="zoneLabel">El despertar</div>
+        <div class="hud-group objective" id="objective">Encuentra las 5 estrellas</div>
+      </div>
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Bosque navideño, juego de plataformas"></canvas>
+      <div id="dialogue" class="dialogue" aria-live="polite">
+        <div class="dialogue-avatar">♡</div>
+        <p id="dialogueText">¿Dónde estamos, Sarita? ¡Sansón, vamos a descubrirlo! ♡</p>
+        <button id="dialogueClose" type="button" aria-label="Cerrar diálogo">×</button>
+      </div>
+      <div id="interactHint" class="interact-hint" hidden> pulsa <kbd>E</kbd> para interactuar</div>
+      <div id="starMessageOverlay" class="overlay star-reward-overlay" hidden>
+        <div class="overlay-card star-reward-card">
+          <div class="star-reward-icon">✦</div>
+          <p class="star-reward-number" id="starMessageNumber">ESTRELLA 1 DE 5</p>
+          <h2>Una estrellita para ti ♡</h2>
+          <p id="starMessageText">Me encanta tu sonrisa; tiene una forma preciosa de alegrarme el día. ♡</p>
+          <button id="starContinue" class="primary-button" type="button">Guardar en mi corazón</button>
+        </div>
+      </div>
+      <div id="pauseOverlay" class="overlay" hidden>
+        <div class="overlay-card">
+          <h2>Una pequeña pausa ♡</h2>
+          <p>El bosque puede esperar un ratito.</p>
+          <button id="resumeBtn" class="primary-button" type="button">Continuar</button>
+        </div>
+      </div>
+
+      <div id="cabinInteriorOverlay" class="overlay cabin-interior-overlay" hidden>
+        <div class="cabin-interior-scene">
+          <div class="cabin-interior-window window-left"><span>❄</span></div>
+          <div class="cabin-interior-window window-right"><span>✦</span></div>
+          <div class="cabin-fireplace"><i>🔥</i><b>暖</b></div>
+          <div class="cabin-rug"></div>
+          <div class="cabin-entry-caption">
+            <p class="cabin-caption-name">SARITA & SANSÓN ♡</p>
+            <h2>Un refugio lleno de sorpresas</h2>
+            <p>Después de todo el camino, por fin llegaron a la cabaña. Algo brilla junto a la chimenea…</p>
+          </div>
+          <div class="cabin-arrival-characters">
+            <img src="assets/sarita/idle_01.png" alt="Sarita entrando a la cabaña">
+            <img src="assets/sanson/sanson_idle_01.png" alt="Sansón acompañando a Sarita">
+          </div>
+          <button id="cabinChestButton" class="cabin-chest-button" type="button" aria-label="Abrir el baúl de tesoros">
+            <span class="chest-aura"></span><span class="chest-emoji">🎁</span>
+            <strong>Un baúl misterioso</strong><small>Haz clic para abrirlo</small>
+          </button>
+          <button id="cabinLeave" class="cabin-leave-button" type="button">Volver afuera</button>
+        </div>
+      </div>
+
+      <div id="treasureRoomOverlay" class="overlay treasure-room-overlay" hidden>
+        <div class="treasure-room-card">
+          <button id="treasureRoomBack" class="treasure-back" type="button">← Volver a la cabaña</button>
+          <div class="treasure-room-top">
+            <p class="treasure-kicker">EL BAÚL DE LOS TESOROS · ♡</p>
+            <h2>¡Mira lo que encontramos!</h2>
+            <p>Tres regalos esperan por ti. Cada uno guarda una sorpresa diferente.</p>
+          </div>
+          <div class="treasure-wheel">
+            <div class="treasure-wheel-aura"></div>
+            <button class="treasure-item wheel-book" type="button" data-treasure="book">
+              <span class="wheel-glow"></span><img src="assets/treasures/treasure-book.png" alt="">
+              <strong>Tesoros de un hombre</strong><small>Un libro de 10 páginas</small>
+              <span class="item-open">Leer libro ↗</span>
+            </button>
+            <button class="treasure-item wheel-kisses" type="button" data-treasure="kisses">
+              <span class="wheel-glow"></span><img src="assets/treasures/pibble-kisses.png" alt="">
+              <strong>Vale de besitos ×10</strong><small>Besitos y mimos</small>
+              <span class="item-open">Ver ticket ↗</span>
+            </button>
+            <button class="treasure-item wheel-sports" type="button" data-treasure="sports">
+              <span class="wheel-glow"></span><img src="assets/treasures/pink-sports-set.png" alt="">
+              <strong>Vale deportivo</strong><small>Un conjunto rosita</small>
+              <span class="item-open">Ver ticket ↗</span>
+            </button>
+          </div>
+          <p class="treasure-foot">Puedes abrir los tres regalos, uno por uno. ♡</p>
+        </div>
+      </div>
+
+      <div id="treasureDetailOverlay" class="overlay treasure-detail-overlay" hidden>
+        <div class="treasure-detail-card">
+          <button id="treasureDetailBack" class="treasure-back" type="button">← Volver a los tesoros</button>
+          <div id="treasureDetailContent"></div>
+        </div>
+      </div>
+
+      <div id="bookReaderOverlay" class="overlay book-reader-overlay" hidden>
+        <div class="book-reader-card">
+          <button id="bookReaderClose" class="treasure-back" type="button">← Volver al baúl</button>
+          <p class="treasure-detail-kicker">TESOROS DE UN HOMBRE · LIBRO</p>
+          <h2 id="bookPageTitle">Página 1</h2>
+          <div class="book-open-spread">
+            <div class="book-page-art"><img id="bookPageImage" src="assets/book-pages/pagina-01.png" alt="Ilustración de la página"></div>
+            <div class="book-page-copy">
+              <span id="bookPageNumber">01 / 10</span>
+              <h3 id="bookPageHeading">Un pequeño comienzo</h3>
+              <p id="bookPageText"></p>
+            </div>
+          </div>
+          <div class="book-reader-controls">
+            <button id="bookPrev" type="button">← Anterior</button>
+            <div id="bookPageDots" class="book-page-dots" aria-label="Páginas del libro"></div>
+            <button id="bookNext" type="button">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="finishOverlay" class="overlay" hidden>
+        <div class="overlay-card finish-card">
+          <div class="finish-sparkle">✦ ♡ ✦</div>
+          <h2>¡Lo lograron, Sarita y Sansón!</h2>
+          <p>Encontraron las cinco estrellas y llegaron a la cabaña. Ahora hay una sorpresa preparada especialmente para ti…</p>
+          <div class="gift-preview-wrap">
+            <div id="giftPlaceholder" class="gift-placeholder"><span>🎁</span><small>Tu regalo aparecerá aquí</small></div>
+            <img id="giftPreview" alt="Regalo especial para Sarita" hidden>
+          </div>
+          <label class="gift-upload-label" for="giftFile">Elegir la imagen de mi regalo</label>
+          <input id="giftFile" class="gift-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+          <p class="finish-small">Feliz navidad mi sarita ♡</p>
+          <button id="finishRestart" class="primary-button" type="button">Volver a jugar</button>
+        </div>
+      </div>
+      <div id="checkpointToast" class="checkpoint-toast" role="status" aria-live="polite">⚑ ¡Checkpoint activado! Progreso guardado ♡</div>
+      <div id="introOverlay" class="intro-overlay" aria-label="Introducción interactiva">
+        <div class="intro-scene">
+          <div class="intro-character-stage" aria-hidden="true">
+            <img id="introSarita" class="intro-sarita" src="assets/sarita/sleep.png" alt="">
+            <img id="introSanson" class="intro-sanson" src="assets/sanson/sanson_idle_01.png" alt="">
+          </div>
+          <button id="letterHotspot" class="letter-hotspot" type="button" aria-label="Examinar la carta sobre la mesa" hidden>
+            <span class="letter-glow"></span><span class="letter-mini">✉</span><span class="letter-prompt">Leer carta</span>
+          </button>
+          <div class="intro-dialogue-box">
+            <div class="intro-speaker" id="introSpeaker">Sarita ♡</div>
+            <p id="introDialogueText">¿Eh…? ¿Dónde estoy? … ¡Sansón!</p>
+            <div class="intro-dialogue-actions">
+              <button id="introSkip" class="intro-skip" type="button" disabled>Saltar introducción</button>
+              <button id="introNext" class="intro-next" type="button" disabled>Continuar <span>▶</span></button>
+            </div>
+          </div>
+          <div id="introLetterModal" class="intro-letter-modal" hidden>
+            <div class="letter-paper">
+              <div class="letter-decoration top">✦ ❄ ♡ ❄ ✦</div>
+              <div class="letter-ribbon">CORREO EXTRAÑO DEL BOSQUE</div>
+              <div class="letter-seal">🥔</div>
+              <h2>¡Hola, Sarita!</h2>
+              <p>Si lees esto es porque ya despertaste. ¿Qué te parece tu nuevo cuerpo? JA, sé que te gusta, pero extrañas tener tus increíbles pompas gigantes, así que si quieres volver a tu mundo, tendrás que encontrarme.</p>
+              <p>¿Que quién soy? ¡Una papita malvada! MUEJEJE. También traje a Sansón contigo para que te acompañe, y tal vez te ayude a encontrar los regalos que le robé a Santa y perdí por este mundo.</p>
+              <p class="letter-signoff">¡Que es mi mundo… encuéntrame!</p>
+              <div class="letter-footer">Con maldad y espíritu navideño, <strong>La Papita ♡</strong></div>
+              <div class="letter-decoration bottom">❄ ✦ ♡ ✦ ❄</div>
+              <div class="letter-buttons">
+                <button id="letterClose" class="letter-secondary" type="button">Cerrar carta</button>
+                <button id="letterBegin" class="primary-button" type="button">¡Vamos, Sansón! ♡</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="loadingMessage" class="loading-message">Preparando el bosque nevado…</div>
+    </section>
+
+    <section class="touch-panel" aria-label="Controles táctiles">
+      <div class="movement-pad">
+        <button class="control-button direction" id="leftBtn" type="button" aria-label="Izquierda">◀</button>
+        <button class="control-button direction" id="rightBtn" type="button" aria-label="Derecha">▶</button>
+      </div>
+      <div class="action-pad">
+        <button class="control-button run-button" id="runBtn" type="button">Correr</button>
+        <button class="control-button jump-button" id="jumpBtn" type="button">Saltar ↑</button>
+        <button class="control-button interact-button" id="interactBtn" type="button">Interactuar</button>
+      </div>
+    </section>
+
+    <section class="companion-panel">
+      <div class="companion-heading">
+        <div><span class="paw">🐾</span><strong>Sansón</strong><small>Tu compañero de aventuras</small></div>
+        <span id="dogStatus" class="dog-status">Siguiendo a Sarita</span>
+      </div>
+      <div class="dog-controls">
+        <button type="button" data-dog="follow" class="selected">Seguir</button>
+        <button type="button" data-dog="wait">Esperar</button>
+        <button type="button" data-dog="come">Venir</button>
+        <button type="button" data-dog="search">Buscar</button>
+        <button type="button" data-dog="happy">Feliz</button>
+        <button type="button" data-dog="sleep">Dormir</button>
+      </div>
+    </section>
+
+    <footer class="help-bar">
+      <span>PC: <kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd>/<kbd>D</kbd> · Saltar <kbd>Espacio</kbd>/<kbd>W</kbd> · Correr <kbd>Shift</kbd> · Interactuar <kbd>E</kbd></span>
+      <span>Celular: gira la pantalla · Hielo: corre en tu última dirección y puedes cambiarla · Bombarderos: esquiva las bolas de nieve · Pinchos: salta · F3: hitboxes.</span>
+    </footer>
+  </main>
+  <script src="src/game.js?v=nivel1-v15"></script>
+</body>
+</html>
