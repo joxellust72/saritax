@@ -9,7 +9,7 @@
   }
 
   const W = 960, H = 540, WORLD_W = 7500;
-  const BUILD = 'NIVEL1-V15';
+  const BUILD = 'NIVEL1-V16';
   document.documentElement.dataset.gameBuild = BUILD;
   document.documentElement.dataset.gameReady = 'loading';
   ctx.imageSmoothingEnabled = false;
@@ -195,12 +195,14 @@
     starPopupOpen = true;
     paused = true;
     $('pauseBtn').textContent='▶';
+    $('pauseBtn').disabled = true;
   }
   function closeStarMessage() {
     $('starMessageOverlay').hidden = true;
     starPopupOpen = false;
     if (!finished) paused = false;
     $('pauseBtn').textContent=paused?'▶':'Ⅱ';
+    $('pauseBtn').disabled = paused;
     if (score===5) showDialogue('¡Tenemos las cinco estrellas! La cabaña nos espera. ♡',4200);
     else showDialogue('¡Guarda esa estrellita en el corazón y sigamos! ♡',2200);
   }
@@ -585,9 +587,84 @@
   }
   // Final cabin sequence: first enter the interior, then click the chest.
   function showFinish(){
-    finished=true;
+    finished=true;paused=false;starPopupOpen=false;
+    keys.clear();axis=0;touchRun=false;jumpQueued=false;
+    player.vx=0;player.state='idle';player.stateTimer=0;
+    $('pauseOverlay').hidden=true;
+    $('pauseBtn').textContent='Ⅱ';$('pauseBtn').disabled=true;
+    $('interactHint').hidden=true;$('dialogue').style.opacity='0';dialogueTimer=0;
+    checkpointToastTimer=0;$('checkpointToast').classList.remove('show');
+    $('treasureRoomOverlay').hidden=true;$('treasureDetailOverlay').hidden=true;$('bookReaderOverlay').hidden=true;
+    $('skipConfirmOverlay').hidden=true;
     $('cabinInteriorOverlay').hidden=false;
+    $('cabinChestButton').focus();
+    revealGameFrame();
   }
+  // Si el marco 16:9 no cabe en la ventana, lo centramos para que la escena se vea entera.
+  function revealGameFrame(){
+    const frame=$('cabinInteriorOverlay').closest('.game-frame');
+    if(!frame||window.innerWidth<=650)return;
+    const r=frame.getBoundingClientRect();
+    if(r.bottom>window.innerHeight||r.top<0)frame.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+  // Leaving the cabin must hand control back to the forest cleanly.
+  function leaveCabin(){
+    $('cabinInteriorOverlay').hidden=true;
+    $('treasureRoomOverlay').hidden=true;$('treasureDetailOverlay').hidden=true;$('bookReaderOverlay').hidden=true;
+    finished=false;paused=false;starPopupOpen=false;
+    $('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ';
+    keys.clear();axis=0;touchRun=false;jumpQueued=false;
+    player.vx=0;player.state=player.grounded?'idle':'fall';
+    showDialogue('La cabaña te espera cuando quieras volver. ♡');
+  }
+  function escapeAction(){
+    if(!$('skipConfirmOverlay').hidden){closeSkipConfirm();return;}
+    if(!$('bookReaderOverlay').hidden){$('bookReaderOverlay').hidden=true;return;}
+    if(!$('treasureDetailOverlay').hidden){$('treasureDetailOverlay').hidden=true;return;}
+    if(!$('treasureRoomOverlay').hidden){$('treasureRoomOverlay').hidden=true;$('cabinInteriorOverlay').hidden=false;return;}
+    if(!$('cabinInteriorOverlay').hidden){leaveCabin();return;}
+    togglePause();
+  }
+
+  // Atajo de nivel: marca las cinco estrellas y deja a Sarita dentro de la cabaña.
+  let skipConfirmResume=false;
+  function openSkipConfirm(){
+    $('skipConfirmOverlay').hidden=false;
+    skipConfirmResume=!paused&&!starPopupOpen&&!finished;
+    if(skipConfirmResume){paused=true;axis=0;touchRun=false;keys.clear();}
+    $('skipConfirmYes').focus();
+  }
+  function closeSkipConfirm(){
+    $('skipConfirmOverlay').hidden=true;
+    if(skipConfirmResume&&!finished&&!starPopupOpen){paused=false;$('pauseBtn').textContent='Ⅱ';}
+    skipConfirmResume=false;
+    $('skipLevelBtn').focus();
+  }
+  function skipLevel(){
+    $('skipConfirmOverlay').hidden=true;skipConfirmResume=false;
+    if(!gameStarted)startGame();
+    paused=false;finished=false;starPopupOpen=false;
+    $('introOverlay').hidden=true;$('pauseOverlay').hidden=true;$('starMessageOverlay').hidden=true;
+    $('cabinInteriorOverlay').hidden=true;$('treasureRoomOverlay').hidden=true;
+    $('treasureDetailOverlay').hidden=true;$('bookReaderOverlay').hidden=true;
+    $('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ';
+    keys.clear();axis=0;touchRun=false;jumpQueued=false;
+    score=5;stars.forEach(s=>{s.collected=true;});
+    $('starCount').textContent='5 / 5';$('objective').textContent='¡A la cabaña!';
+    player.x=7285;player.y=430;player.previousY=430;player.vx=0;player.vy=0;
+    player.grounded=true;player.onIce=false;player.state='idle';player.stateTimer=0;player.invuln=0;
+    player.checkpoint=7285;player.checkpointY=430;player.checkpointIndex=checkpoints.length-1;
+    checkpoints.forEach(cp=>{cp.reached=true;});
+    dog.x=7190;dog.y=430;dog.mode='follow';dog.stunTimer=0;dog.celebrateTimer=0;dog.searchMessage=false;
+    snowballs.length=0;
+    cameraX=Math.max(0,Math.min(WORLD_W-W,player.x-W*.42));
+    $('dialogue').style.opacity='0';dialogueTimer=0;$('interactHint').hidden=true;
+    $('checkpointToast').classList.remove('show');checkpointToastTimer=0;
+    showFinish();
+  }
+  $('skipLevelBtn').addEventListener('click',openSkipConfirm);
+  $('skipConfirmYes').addEventListener('click',skipLevel);
+  $('skipConfirmNo').addEventListener('click',closeSkipConfirm);
 
   // Edit these ten entries directly in VS Code to customize the book.
   // Replace each image file in assets/book-pages/ to change its illustration/photo.
@@ -669,9 +746,10 @@
   });
   $('treasureDetailBack').addEventListener('click',()=>{$('treasureDetailOverlay').hidden=true;});
   $('cabinChestButton').addEventListener('click',()=>{$('cabinInteriorOverlay').hidden=true;$('treasureRoomOverlay').hidden=false;});
-  $('treasureRoomBack').addEventListener('click',()=>{$('treasureRoomOverlay').hidden=true;$('cabinInteriorOverlay').hidden=false;});
-  $('cabinLeave').addEventListener('click',()=>{$('cabinInteriorOverlay').hidden=true;finished=false;showDialogue('La cabaña te espera cuando quieras volver. ♡');});
+  $('treasureRoomBack').addEventListener('click',()=>{$('treasureRoomOverlay').hidden=true;$('cabinInteriorOverlay').hidden=false;$('cabinChestButton').focus();});
+  $('cabinLeave').addEventListener('click',leaveCabin);
   function interact(){
+    if(!gameStarted||paused||finished||starPopupOpen)return;
     if(!interactTarget){showDialogue('No hay nada cerca para interactuar. ¡Sigue explorando!');return;}
     switch(interactTarget.action){
       case'sign':showDialogue('“Bosque de los Deseos”: dicen que cinco estrellas pueden abrir la cabaña mágica. ♡');break;
@@ -704,7 +782,7 @@
     checkpoints.forEach((cp,i)=>{cp.reached=i===0;cp.y=430;});
     dog.x=68;dog.y=430;dog.mode='follow';dog.celebrateTimer=0;dog.searchMessage=false;dog.stunTimer=0;dog.animState='idle';dog.frame=0;dog.frameTimer=0;enemies.forEach(e=>{e.alive=true;if(e.kind==='thrower')e.shootTimer=1.4;});snowballs.length=0;
     $('lives').textContent='3';$('starCount').textContent='0 / 5';$('objective').textContent='Encuentra las 5 estrellas';finished=false;paused=false;starPopupOpen=false;
-    $('finishOverlay').hidden=true;$('cabinInteriorOverlay').hidden=true;$('treasureRoomOverlay').hidden=true;$('treasureDetailOverlay').hidden=true;$('bookReaderOverlay').hidden=true;$('starMessageOverlay').hidden=true;$('pauseOverlay').hidden=true;$('pauseBtn').textContent='Ⅱ';cameraX=0;iceHintShown=false;checkpointToastTimer=0;$('checkpointToast').classList.remove('show');gameStarted=true;paused=false;setDogMode('follow');showDialogue('¡Volvemos al Bosque de los Deseos! ♡');
+    $('finishOverlay').hidden=true;$('cabinInteriorOverlay').hidden=true;$('treasureRoomOverlay').hidden=true;$('treasureDetailOverlay').hidden=true;$('bookReaderOverlay').hidden=true;$('starMessageOverlay').hidden=true;$('pauseOverlay').hidden=true;$('skipConfirmOverlay').hidden=true;$('pauseBtn').disabled=false;$('pauseBtn').textContent='Ⅱ';cameraX=0;iceHintShown=false;checkpointToastTimer=0;$('checkpointToast').classList.remove('show');gameStarted=true;paused=false;skipConfirmResume=false;setDogMode('follow');showDialogue('¡Volvemos al Bosque de los Deseos! ♡');
   }
   $('pauseBtn').addEventListener('click',togglePause);$('resumeBtn').addEventListener('click',togglePause);$('restartBtn').addEventListener('click',restart);$('finishRestart').addEventListener('click',restart);
 
@@ -723,7 +801,7 @@
   window.addEventListener('keydown',e=>{
     if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();keys.add(e.code);
     if(['ArrowUp','Space','KeyW'].includes(e.code)&&!e.repeat)jumpQueued=true;
-    if(e.code==='KeyE'&&!e.repeat)interact();if(e.code==='KeyQ'&&!e.repeat)setDogMode('search');if(e.code==='Escape')togglePause();if(e.code==='F3'&&!e.repeat){debugHitboxes=!debugHitboxes;showDialogue(debugHitboxes?'Hitboxes de Sarita y Sansón activadas.':'Hitboxes ocultas.',1500);}
+    if(e.code==='KeyE'&&!e.repeat)interact();if(e.code==='KeyQ'&&!e.repeat&&!finished)setDogMode('search');if(e.code==='Escape'&&!e.repeat)escapeAction();if(e.code==='F3'&&!e.repeat){debugHitboxes=!debugHitboxes;showDialogue(debugHitboxes?'Hitboxes de Sarita y Sansón activadas.':'Hitboxes ocultas.',1500);}
   });
   window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{axis=0;touchRun=false;keys.clear();});
 

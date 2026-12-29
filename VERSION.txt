@@ -1,3 +1,3 @@
-FELIZ NAVIDAD MI SARITA ♡ — NIVEL 1 V15
-BUILD: NIVEL1-V15
-Secuencia de entrada a la cabaña, baúl con halo, tickets ilustrados y libro fijo de 10 páginas.
+FELIZ NAVIDAD MI SARITA ♡ — NIVEL 1 V16
+BUILD: NIVEL1-V16
+Atajo "Saltar nivel" hacia la cabaña, entrada a la cabaña corregida en escritorio y móvil, y salida limpia al bosque.

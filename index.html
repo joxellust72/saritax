@@ -5,17 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e9d9f2">
   <title>Feliz navidad mi sarita ♡ — Nivel 1</title>
-  <link rel="stylesheet" href="src/styles.css?v=nivel1-v15">
+  <link rel="stylesheet" href="src/styles.css?v=nivel1-v16">
 </head>
 <body>
   <main class="game-app">
     <header class="topbar">
       <div class="title-wrap">
-        <p class="eyebrow">VERSIÓN V15 · CABAÑA + LIBRO DE 10 PÁGINAS</p>
+        <p class="eyebrow">VERSIÓN V16 · ATAJO A LA CABAÑA</p>
         <h1>Feliz navidad mi sarita <span>♡</span></h1>
-        <p class="subtitle">Nivel 1 · El bosque de los deseos · V15</p>
+        <p class="subtitle">Nivel 1 · El bosque de los deseos · V16</p>
       </div>
       <div class="top-actions">
+        <button id="skipLevelBtn" class="skip-level-button" type="button" aria-label="Saltar el nivel 1 e ir directo a la cabaña">
+          <span class="skip-glyph" aria-hidden="true">⏭</span><span class="skip-word">Saltar nivel</span>
+        </button>
         <button id="pauseBtn" class="icon-button" type="button" aria-label="Pausar">Ⅱ</button>
         <button id="restartBtn" class="icon-button" type="button" aria-label="Reiniciar nivel">↻</button>
       </div>
@@ -49,6 +52,18 @@
           <h2>Una pequeña pausa ♡</h2>
           <p>El bosque puede esperar un ratito.</p>
           <button id="resumeBtn" class="primary-button" type="button">Continuar</button>
+        </div>
+      </div>
+
+      <div id="skipConfirmOverlay" class="overlay skip-confirm-overlay" hidden>
+        <div class="overlay-card skip-confirm-card">
+          <p class="skip-kicker">ATAJO · NIVEL 1</p>
+          <h2>¿Saltar a la cabaña?</h2>
+          <p>Las cinco estrellas quedarán encontradas y Sarita entrará directo al baúl de los tesoros con Sansón. Puedes volver al bosque cuando quieras.</p>
+          <div class="skip-confirm-actions">
+            <button id="skipConfirmYes" class="primary-button" type="button">Sí, ir a la cabaña</button>
+            <button id="skipConfirmNo" class="letter-secondary" type="button">Seguir jugando</button>
+          </div>
         </div>
       </div>
 
@@ -216,10 +231,10 @@
     </section>
 
     <footer class="help-bar">
-      <span>PC: <kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd>/<kbd>D</kbd> · Saltar <kbd>Espacio</kbd>/<kbd>W</kbd> · Correr <kbd>Shift</kbd> · Interactuar <kbd>E</kbd></span>
+      <span>PC: <kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd>/<kbd>D</kbd> · Saltar <kbd>Espacio</kbd>/<kbd>W</kbd> · Correr <kbd>Shift</kbd> · Interactuar <kbd>E</kbd> · Atrás <kbd>Esc</kbd></span>
       <span>Celular: gira la pantalla · Hielo: corre en tu última dirección y puedes cambiarla · Bombarderos: esquiva las bolas de nieve · Pinchos: salta · F3: hitboxes.</span>
     </footer>
   </main>
-  <script src="src/game.js?v=nivel1-v15"></script>
+  <script src="src/game.js?v=nivel1-v16"></script>
 </body>
 </html>

@@ -215,7 +215,7 @@
   z-index:42;background:rgba(16,10,24,.82);backdrop-filter:blur(8px);
 }
 .cabin-interior-scene{
-  position:relative;width:min(960px,96vw);height:min(590px,91vh);overflow:hidden;
+  position:relative;width:min(960px,100%);height:min(590px,100%);max-height:100%;overflow:hidden;
   border:4px solid #e4b8c8;border-radius:13px;box-shadow:0 22px 70px #08040dcc;
   background:
     radial-gradient(ellipse at 50% 52%,#986a65 0,#67475b 38%,transparent 70%),
@@ -344,7 +344,10 @@
 .book-page-dot{width:9px;height:9px;padding:0;border:1px solid #f2c3d7;border-radius:50%;background:#65465f;cursor:pointer}
 .book-page-dot.active{background:#ffbfd6;box-shadow:0 0 9px #ffb8d5}
 @media(max-width:650px){
- .cabin-interior-scene{height:min(600px,94vh)}
+ /* El marco del juego mide 16:9; en el móvil la escena final se sale del marco
+    para que el baúl y el botón de salir sigan siendo alcanzables. */
+ .cabin-interior-overlay,.treasure-room-overlay,.treasure-detail-overlay,.book-reader-overlay{position:fixed;z-index:60}
+ .cabin-interior-scene{width:min(960px,100%);height:min(600px,94vh);max-height:94vh}
  .cabin-entry-caption{top:3%;width:82%;padding:7px 9px}
  .cabin-entry-caption h2{font-size:16px}.cabin-entry-caption p:last-child{font-size:9px}
  .cabin-interior-window{top:23%;height:19%;width:20%;border-width:6px}
@@ -369,4 +372,36 @@
  .book-page-copy h3{font-size:16px;margin:8px 0}.book-page-copy p{font-size:11px;line-height:1.45}
  .book-reader-controls{gap:5px}.book-reader-controls>button{font-size:9px;padding:7px 8px}
  .book-page-dots{gap:4px}.book-page-dot{width:7px;height:7px}
+}
+
+
+/* V16 — atajo directo a la cabaña, salida con Esc y estados deshabilitados */
+.skip-level-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 14px;
+  border:1px solid #e2a9c3;border-radius:14px;background:#f7d3e3;color:#94456a;
+  font-size:12px;font-weight:900;letter-spacing:.02em;box-shadow:0 3px 0 #d99fba;cursor:pointer;
+  transition:background .16s,transform .12s,box-shadow .12s;
+}
+.skip-level-button:hover{background:#f3bfd6;color:#7f3557}
+.skip-level-button:active{transform:translateY(2px);box-shadow:0 1px 0 #d99fba}
+.skip-level-button:focus-visible{outline:2px solid #c25f8a;outline-offset:2px}
+.skip-glyph{font-size:15px;line-height:1}
+.icon-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
+.skip-confirm-overlay{z-index:45;background:rgba(24,15,34,.72);backdrop-filter:blur(5px)}
+.skip-confirm-card{display:flex;flex-direction:column;gap:10px;width:min(420px,100%)}
+.skip-kicker{margin:0!important;color:#bf7293!important;font-size:10px!important;font-weight:950;letter-spacing:.16em}
+.skip-confirm-card h2{margin:0;color:#a64f78}
+.skip-confirm-card>p:not(.skip-kicker){margin:0;color:#7d5a70;font-size:13px;line-height:1.5}
+.skip-confirm-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:4px}
+.skip-confirm-actions .primary-button{padding:11px 18px;font-size:13px}
+.skip-confirm-actions .letter-secondary{padding:11px 15px;border-radius:999px;font-size:12px}
+@media(max-width:650px){
+  .skip-level-button{height:36px;padding:0 11px;font-size:10px;gap:4px}
+  .skip-glyph{font-size:13px}
+  .skip-confirm-card{gap:8px}
+  .skip-confirm-actions .primary-button,.skip-confirm-actions .letter-secondary{padding:9px 13px;font-size:11px}
+}
+@media(max-width:430px){
+  .skip-word{display:none}
+  .skip-level-button{width:36px;padding:0}
 }

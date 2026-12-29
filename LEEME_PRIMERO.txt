@@ -1,9 +1,10 @@
-FELIZ NAVIDAD MI SARITA ♡ — NIVEL 1 V15
+FELIZ NAVIDAD MI SARITA ♡ — NIVEL 1 V16
 
 1. Descomprime todo el ZIP en una carpeta nueva.
 2. Abre index.html con Live Server en VS Code.
 3. Al reunir las 5 estrellas, ve a la puerta de la cabaña e interactúa.
 4. En la escena interior, pulsa el baúl para mostrar los tres regalos.
+5. Si quieres ir directo al final, pulsa "Saltar nivel" (⏭) arriba a la derecha y confirma.
 
 PERSONALIZAR EL LIBRO:
 - Textos y títulos: src/game.js, busca `const bookPages = [`.
@@ -11,4 +12,4 @@ PERSONALIZAR EL LIBRO:
   Reemplaza cada PNG por tu fotografía/imagen, conservando el nombre.
 - No necesitas editar el HTML ni el CSS para cambiar las páginas.
 
-Controles: flechas/A-D, saltar espacio/W, correr Shift, interactuar E.
+Controles: flechas/A-D, saltar espacio/W, correr Shift, interactuar E, atrás/pausa Esc.
